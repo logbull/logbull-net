@@ -271,7 +271,9 @@ Log.Information("Request processed {@Request}",
 
 // We need to wait a bit in short-living programs when logs
 // received by Log Bull. This is not needed in production
-Log.CloseAndFlush();
+await Task.Delay(1000);
+
+await Log.CloseAndFlushAsync();
 ```
 
 ## Configuration Options
